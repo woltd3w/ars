@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Recognition Tool - Sprawdzanie plagiatów</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-music"></i> Audio Recognition Tool</h1>
+            <p>Sprawdź czy Twoje beaty zostały wykorzystane bez zgody</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="upload-options">
+                    <!-- File Upload -->
+                    <div class="upload-card">
+                        <h3><i class="fas fa-upload"></i> Upload pliku audio</h3>
+                        <div class="drop-zone" id="fileDropZone">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Przeciągnij plik tutaj lub <span class="browse-btn" onclick="document.getElementById('fileInput').click()">przeglądaj</span></p>
+                            <p class="file-info">Obsługiwane formaty: MP3, WAV, M4A, AAC (max 50MB)</p>
+                            <input type="file" id="fileInput" accept=".mp3,.wav,.m4a,.aac" style="display: none;">
+                        </div>
+                    </div>
+
+                    <!-- YouTube URL -->
+                    <div class="upload-card">
+                        <h3><i class="fab fa-youtube"></i> Link YouTube</h3>
+                        <div class="youtube-section">
+                            <input type="url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=...">
+                            <button onclick="analyzeYoutube()" id="youtubeBtn">
+                                <i class="fas fa-play"></i> Analizuj YouTube
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Section -->
+            <div class="loading-section" id="loadingSection" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analizuję audio... To może potrwać kilka minut</p>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2><i class="fas fa-search"></i> Wyniki analizy</h2>
+                <div id="resultsContent"></div>
+            </div>
+
+            <!-- Error Section -->
+            <div class="error-section" id="errorSection" style="display: none;">
+                <div class="error-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p id="errorText"></p>
+                    <button onclick="hideError()">Spróbuj ponownie</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Audio Recognition Tool - Stworzone przez MiniMax Agent</p>
+            <p>Wykorzystuje AcoustID API do identyfikacji audio</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

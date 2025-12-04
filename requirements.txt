@@ -1,0 +1,9 @@
+Flask==2.3.3
+requests==2.31.0
+librosa==0.10.1
+numpy>=1.26.0
+yt-dlp==2023.7.6
+scipy==1.11.1
+soundfile==0.12.1
+aubio==0.4.9
+Werkzeug==2.3.7
